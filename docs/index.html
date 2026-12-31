@@ -97,8 +97,8 @@ function lintPackageUI(){
 function parseClock(s){const p=s.trim().replace(',','.').split(':');if(p.length===3)return Number(p[0])*3600+Number(p[1])*60+Number(p[2]);if(p.length===2)return Number(p[0])*60+Number(p[1]);return Number(s)}
 async function analyzeTranscriptUI(){
  const f=document.getElementById('transcriptFile').files[0];if(!f)return showToolResult('transcriptResult',{error:'Choose an SRT or VTT file first.'});
- const raw=await f.text(),re=/(\d{2}:\d{2}:\d{2}[,.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,.]\d{3})/g,rows=[];let m;
- while((m=re.exec(raw))!==null){const end=raw.indexOf('\n',m.index);let body=raw.slice(re.lastIndex,end<0?raw.length:end).replace(/<[^>]+>/g,'').replace(/\[[^\]]+\]/g,'').trim();if(body)rows.push({start:parseClock(m[1]),end:parseClock(m[2]),text:body});}
+ const raw=await f.text(),re=/(\d{2}:\d{2}:\d{2}[,.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,.]\d{3})\s*\r?\n([\s\S]*?)(?=\r?\n\s*\r?\n|$)/g,rows=[];let m;
+ while((m=re.exec(raw))!==null){let body=m[3].replace(/^\s*\d+\s*/,'').replace(/<[^>]+>/g,'').replace(/\[[^\]]+\]/g,'').replace(/\s+/g,' ').trim();if(body)rows.push({start:parseClock(m[1]),end:parseClock(m[2]),text:body});}
  if(!rows.length)return showToolResult('transcriptResult',{error:'No timestamped SRT/VTT blocks found.'});
  const duration=Math.max(...rows.map(x=>x.end)),chapters=[],edits=[],shorts=[];
  for(let sec=0;sec<duration;sec+=120){const part=rows.filter(x=>x.start>=sec&&x.start<sec+120);if(part.length)chapters.push({time:new Date(sec*1000).toISOString().slice(11,19),label:part.map(x=>x.text).join(' ').slice(0,100)});}
