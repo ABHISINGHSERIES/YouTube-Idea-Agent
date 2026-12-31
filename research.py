@@ -226,15 +226,18 @@ def email_report(report: dict) -> bool:
 
 def main():
     report = build_report()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {len(report['ideas'])} ideas from {report['research_sources_count']} public-source items.")
     try:
         sent = email_report(report)
         print("Email sent." if sent else "Email not configured.")
     except Exception as e:
         print("Email delivery failed:", str(e))
         # Research output should still be published even if email is temporarily unavailable.
+    report["email_configured"] = EMAIL_STATUS["configured"]
+    report["email_sent"] = EMAIL_STATUS["sent"]
+    report["email_error"] = EMAIL_STATUS["error"]
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Saved {len(report['ideas'])} ideas from {report['research_sources_count']} public-source items.")
     if len(report["ideas"]) != 5:
         raise SystemExit("Expected exactly five ideas")
 
