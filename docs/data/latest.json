@@ -1,10 +1,17 @@
 {
-  "generated_at": "2026-12-31T13:22:09.799129+00:00",
+  "generated_at": "2026-12-31T13:57:56.727147+00:00",
   "timezone": "Asia/Kolkata",
   "channel": "ABHI SINGH SERIES",
-  "research_sources_count": 28,
+  "research_sources_count": 35,
   "youtube_api_enabled": false,
+  "youtube_api_configured": false,
+  "youtube_api_error": null,
   "ai_scripts_enabled": false,
+  "gemini_api_configured": false,
+  "gemini_error": null,
+  "email_configured": false,
+  "email_sent": false,
+  "email_error": null,
   "ideas": [
     {
       "rank": 1,
