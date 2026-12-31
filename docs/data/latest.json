@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T10:47:39.760650+00:00",
+  "generated_at": "2026-12-31T13:06:14.282311+00:00",
   "timezone": "Asia/Kolkata",
   "channel": "ABHI SINGH SERIES",
-  "research_sources_count": 35,
+  "research_sources_count": 28,
   "youtube_api_enabled": false,
   "ai_scripts_enabled": false,
   "ideas": [
@@ -18,7 +18,7 @@
       "sources": [
         {
           "title": "2026 Edition of Technology Dialogue concludes with key takeaways for leveraging technological convergence - Press Information Bureau",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1wMWNDbUpqTTBoaGM5dXRRUXNFVU5KSG1aamJqaGRraDZDZEpRVHdLQnBYMjF4OXNobVBiVHoyZlZoT2VEZUFIMXN1b0dJWjRfZThnMnJtWTlwbER1Wkk0WGgwWXAzdTlxUnd0ZWtWWTRTU2ZwclRPMFJKSQ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9INkZGYUt1WWlVQ05jYzdRaGtUdmUyWUZzdW5DU01yOEVUa0hDbEswQ1Jja3gtSTVNR0kzOG5VamFZQ1kxLXFJWkNpUDJPTUpyRW13V19RMjFOem4xZ1J6cFRQUFktV0lPXzd4aUxRTUZtclpBbGd0c0JR?oc=5",
           "published": "Thu, 03 Dec 2026 08:00:00 GMT",
           "source": "Press Information Bureau"
         }
@@ -26,7 +26,7 @@
     },
     {
       "rank": 2,
-      "title": "National Science Day: A nation that builds, leads",
+      "title": "India Moving Towards Becoming Global Hub for Innovative Drug Discovery: Jitendra Singh",
       "hook": "एक ऐसी कहानी, जिसके पीछे की असली वजह शायद आपने कभी नहीं सुनी होगी।",
       "why_now": "यह विषय हाल की सार्वजनिक रिपोर्टिंग में सामने आया है।",
       "audience_angle": "सरल हिंदी में इसके पीछे का विज्ञान, इतिहास और भारत से जुड़ा पहलू समझाएँ।",
@@ -35,10 +35,10 @@
       "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
       "sources": [
         {
-          "title": "National Science Day: A nation that builds, leads - The New Indian Express",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTmxjakh1MFZIN184U0xTNHl0MmgwOFFTMU5tc3ZONk1kOUlTMWJ5ZVlMUWNTa1dZRDZhX24zZnpOdjJnTXE2SFBLYW5ReG9ud2pPMmpaVTg4aGo3STZFcTd5cVc4LTh6VHVLLVFPalNrQW5MSTdIRUM5N01JT1RQRFZQaF83ZnlDa2JGc0VhZXVPaVUwMktXOW0wbEd5ZTZsbHcxRFFwcUVMWU9qdnoyODVRYkNWalE1WGpSWXZzNVNkVFI10gHSAUFVX3lxTFBKUkpHc1ZnaVJaZ0JqbW9yTG1tWEpBdGJ0QUxUcjAxUVdxcV9UZzNBSHJHaFp0cS0xaUZxU283WHZhVXY1d3ZfSVV4VDVEVU42WWhlQk1fTnFoYkZtWmEyeTlnSjhKV3pzTDBiLTJfSkFYM3BJLWlUSVdSUWRoSjY2MVFjUml3T2JySDlQVGFsNndwY3RVajlTMU5zNUFza1BJTnFaay1nb2ZaSnQ3VVhuUm5yeGEwZlBldVhGa2lSM3daYnhxYjhJeVc4T2g4b01wZw?oc=5",
-          "published": "Fri, 27 Feb 2026 08:00:00 GMT",
-          "source": "The New Indian Express"
+          "title": "India Moving Towards Becoming Global Hub for Innovative Drug Discovery: Jitendra Singh - DD News",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMWhJd0pIZGx5TW9BMzVOTm5VVzM1d1VNV2FfODZyaGwzSVZsYXZYWnFzay0xclFEUG55WU1UU2Z1U21XZ1pZY01KeGxuNFB0QjRIUGh6STdzN0phU0ZKem9FRm0tbEV0bThYeWxrTFpLUEtMcjctVlZNamNJZmFmalJkdGR4aU1DTk9aZmlZbmhBdW5CQ214bDM3WTZRWmpON1VUekRZTV9wZVVmTnRsWg?oc=5",
+          "published": "Fri, 27 Nov 2026 08:00:00 GMT",
+          "source": "DD News"
         }
       ]
     },
@@ -62,7 +62,7 @@
     },
     {
       "rank": 4,
-      "title": "Top 5 Science and Tech Achievements at India Book Of Records",
+      "title": "PM inaugurates Emerging Science, Technology and Innovation Conclave 2026",
       "hook": "एक ऐसी कहानी, जिसके पीछे की असली वजह शायद आपने कभी नहीं सुनी होगी।",
       "why_now": "यह विषय हाल की सार्वजनिक रिपोर्टिंग में सामने आया है।",
       "audience_angle": "सरल हिंदी में इसके पीछे का विज्ञान, इतिहास और भारत से जुड़ा पहलू समझाएँ।",
@@ -71,16 +71,16 @@
       "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
       "sources": [
         {
-          "title": "Top 5 Science and Tech Achievements at India Book Of Records - India Book of Records",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMl9CTzJHbVJrT0tLWU0xVDNKdkNKRXFPWm9BMDJQd1NEQktvQkFtdWZGakMxVGFlMmxjNVFlb2YtRERkRFVvczFrbG5rWThsLUloczFmTURnT0p3TUhJVU00VU8zOXFELW92OWlxTnRwRUNvc2RKRUF2Rkd1YTV5Q1JVMmN4cmVra1l5OUdpM01sdS1HSmc?oc=5",
-          "published": "Mon, 04 May 2026 07:00:00 GMT",
-          "source": "India Book of Records"
+          "title": "PM inaugurates Emerging Science, Technology and Innovation Conclave 2026 - PM India",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOblYyR0RiQXI3UjhZRHlCNmpkT2Y4SW9hcGtERVY4Rl8wLWE5Z3NSenBtV05ackx4Y1ZnUHI2eFZBX09NTE1JbmxCam9nbi1PeE5naUQ4RzFheWxPeGFmT1FZVldlTGhaWTlmWkZNRWRCQXVOSlplbTdybkluMUpnMmZZMWx0US1sQTBnSzlrSnZOXzFzX1FzMEdUQ3pNaDNOZVZJcVZuSmYwTzJJWmVncHpsaGVzdw?oc=5",
+          "published": "Tue, 27 Oct 2026 07:00:00 GMT",
+          "source": "PM India"
         }
       ]
     },
     {
       "rank": 5,
-      "title": "PM inaugurates Emerging Science, Technology and Innovation Conclave 2026",
+      "title": "India must embrace future technologies, lead world in creating them: PM Modi at ESTIC",
       "hook": "एक ऐसी कहानी, जिसके पीछे की असली वजह शायद आपने कभी नहीं सुनी होगी।",
       "why_now": "यह विषय हाल की सार्वजनिक रिपोर्टिंग में सामने आया है।",
       "audience_angle": "सरल हिंदी में इसके पीछे का विज्ञान, इतिहास और भारत से जुड़ा पहलू समझाएँ।",
@@ -89,10 +89,10 @@
       "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
       "sources": [
         {
-          "title": "PM inaugurates Emerging Science, Technology and Innovation Conclave 2026 - PM India",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOblYyR0RiQXI3UjhZRHlCNmpkT2Y4SW9hcGtERVY4Rl8wLWE5Z3NSenBtV05ackx4Y1ZnUHI2eFZBX09NTE1JbmxCam9nbi1PeE5naUQ4RzFheWxPeGFmT1FZVldlTGhaWTlmWkZNRWRCQXVOSlplbTdybkluMUpnMmZZMWx0US1sQTBnSzlrSnZOXzFzX1FzMEdUQ3pNaDNOZVZJcVZuSmYwTzJJWmVncHpsaGVzdw?oc=5",
+          "title": "India must embrace future technologies, lead world in creating them: PM Modi at ESTIC - The New Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNMlZQQlRnU05qZmR0aU5xcEJDQ3VmOV91Vm0yR2RxOVpPUThDdVgybkpNYjF3MVliNnFaZ3E0VzhaWk9uYVRuR0xENUF6VUxYS3QzOWNjREdleVc2OWtQTjNaREd6VTNCRU5ZdFhTZ014RS1iOFhHcHFkQlgxc1lIdHZ5UEU0c0tCTTBNSC1ZUWFIRnozQXdyR29ubElKcW1veUFxWmhxb2lMdzFjQ1lrQlFIREtiY3FzS1N3RUxDdFI1U3ZHdUlNY3BWTzhRbGfSAdwBQVVfeXFMTU1pd3V2N1pDSFo5UjFDLXVqQ05UU3A1WDVJVkRLTE5HT2x6YWNhMGVWcC1TZjVUQS1HNGJkYU91X1dwcktfSTlDLThaSVpjLXhMUXR3ZGpUdVBfT2prLThicF9DN09PbnVnVE90Umc1UTRmQ0tWRklWTGVoVjE4Z2d4aEpaNExuSm5fYUN2NVZGREI1c3RiQzVnbHJWaGR2MG9qRUhDMERmOTBETkc4OE84QkhLNUJzVzFxVDJoNk42UUdza3BxSU9VQ2JqenFVTjRVZ1NJUWViM2c4SA?oc=5",
           "published": "Tue, 27 Oct 2026 07:00:00 GMT",
-          "source": "PM India"
+          "source": "The New Indian Express"
         }
       ]
     }
