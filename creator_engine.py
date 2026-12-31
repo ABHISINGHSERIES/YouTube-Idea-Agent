@@ -69,7 +69,7 @@ def to_seconds(value: str) -> float:
     m = TIME_RE.fullmatch(value.strip())
     if not m: raise ValueError(f"Unsupported timestamp: {value}")
     h, minute, second, ms = m.groups()
-    fraction = float("0." + ms) if ms else 0.0
+    fraction = (int(ms.ljust(3, "0")) / 1000) if ms else 0.0
     return (int(h or 0) * 3600) + int(minute) * 60 + int(second) + fraction
 
 def parse_transcript(text: str) -> list[dict]:
