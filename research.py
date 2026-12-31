@@ -17,6 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "data" / "latest.json"
 CHANNEL = "ABHI SINGH SERIES"
+YOUTUBE_STATUS = {"configured": False, "request_succeeded": False, "error": None}
+GEMINI_STATUS = {"configured": False, "generation_succeeded": False, "error": None}
+EMAIL_STATUS = {"configured": False, "sent": False, "error": None}
 HEADERS = {"User-Agent": "YouTubeIdeaAgent/1.0 (+https://github.com/ABHISINGHSERIES/YouTube-Idea-Agent)"}
 
 def get_json(url: str, headers: dict | None = None) -> dict:
@@ -47,7 +50,9 @@ def google_news(query: str, limit: int = 8) -> list[dict]:
 
 def youtube_search(query: str, key: str, limit: int = 8) -> list[dict]:
     if not key:
+        YOUTUBE_STATUS["configured"] = False
         return []
+    YOUTUBE_STATUS["configured"] = True
     params = urllib.parse.urlencode({
         "part": "snippet", "type": "video", "q": query, "maxResults": limit,
         "order": "date", "publishedAfter": (dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=21)).isoformat().replace("+00:00","Z"),
@@ -55,6 +60,8 @@ def youtube_search(query: str, key: str, limit: int = 8) -> list[dict]:
     })
     try:
         data = get_json("https://www.googleapis.com/youtube/v3/search?" + params)
+        YOUTUBE_STATUS["request_succeeded"] = True
+        YOUTUBE_STATUS["error"] = None
         result = []
         for item in data.get("items", []):
             vid = item.get("id", {}).get("videoId")
@@ -69,6 +76,7 @@ def youtube_search(query: str, key: str, limit: int = 8) -> list[dict]:
                 })
         return result
     except Exception as e:
+        YOUTUBE_STATUS["error"] = str(e)[:300]
         print("YouTube API warning:", str(e))
         return []
 
@@ -120,7 +128,9 @@ def fallback_ideas(sources: list[dict]) -> list[dict]:
 def generate_with_gemini(sources: list[dict]) -> list[dict]:
     key = os.getenv("GEMINI_API_KEY", "")
     if not key:
+        GEMINI_STATUS["configured"] = False
         return fallback_ideas(sources)
+    GEMINI_STATUS["configured"] = True
     compact = sources[:65]
     prompt = f"""
 You are the research producer for {CHANNEL}, a Hindi documentary YouTube channel about technology, science, nature, history and world affairs. Use ONLY the supplied source items as factual leads; do not invent facts, numbers, quotes, dates or source URLs. Return valid JSON only, an array of exactly five objects with keys: title, hook, why_now, audience_angle, score (0-100), competition (qualitative estimate, clearly labelled estimate), script, sources (array of exact source objects copied from supplied items).
@@ -142,6 +152,8 @@ SOURCE ITEMS:
         parsed = json.loads(raw)
         if not isinstance(parsed, list) or len(parsed) < 5:
             raise ValueError("Gemini did not return five ideas")
+        GEMINI_STATUS["generation_succeeded"] = True
+        GEMINI_STATUS["error"] = None
         out = []
         for i, idea in enumerate(parsed[:5], 1):
             idea["rank"] = i
@@ -150,6 +162,7 @@ SOURCE ITEMS:
             out.append(idea)
         return out
     except Exception as e:
+        GEMINI_STATUS["error"] = str(e)[:300]
         print("Gemini warning; using source-backed fallback:", str(e))
         return fallback_ideas(sources)
 
@@ -162,8 +175,15 @@ def build_report() -> dict:
         "timezone": "Asia/Kolkata",
         "channel": CHANNEL,
         "research_sources_count": len(sources),
-        "youtube_api_enabled": bool(os.getenv("YOUTUBE_API_KEY")),
-        "ai_scripts_enabled": bool(os.getenv("GEMINI_API_KEY")),
+        "youtube_api_enabled": YOUTUBE_STATUS["request_succeeded"],
+        "youtube_api_configured": YOUTUBE_STATUS["configured"],
+        "youtube_api_error": YOUTUBE_STATUS["error"],
+        "ai_scripts_enabled": GEMINI_STATUS["generation_succeeded"],
+        "gemini_api_configured": GEMINI_STATUS["configured"],
+        "gemini_error": GEMINI_STATUS["error"],
+        "email_configured": EMAIL_STATUS["configured"],
+        "email_sent": EMAIL_STATUS["sent"],
+        "email_error": EMAIL_STATUS["error"],
         "ideas": ideas,
         "methodology": "Public Google News RSS and optional YouTube Data API search. Opportunity scores are editorial estimates, not predictions. Verify facts independently before publishing."
     }
