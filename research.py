@@ -94,6 +94,15 @@ def collect_sources() -> list[dict]:
     return list(unique.values())
 
 def fallback_ideas(sources: list[dict]) -> list[dict]:
+    # Keep the dashboard useful even when public feeds are temporarily unavailable.
+    if not sources:
+        sources = [
+            {"title":"How the internet really works: from a tap to a global network","url":"https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/","source":"Evergreen reference"},
+            {"title":"How GPS satellites help your phone find its location","url":"https://www.gps.gov/systems/gps/","source":"Evergreen reference"},
+            {"title":"How India's space programme grew and what comes next","url":"https://www.isro.gov.in/","source":"Evergreen reference"},
+            {"title":"How artificial intelligence learns patterns from data","url":"https://www.ibm.com/think/topics/machine-learning","source":"Evergreen reference"},
+            {"title":"Why Antarctica matters to the world's climate","url":"https://www.bas.ac.uk/about/antarctica/","source":"Evergreen reference"}
+        ]
     selected = sources[:5]
     ideas = []
     for i, s in enumerate(selected, 1):
