@@ -1,0 +1,15 @@
+{
+  "channel": "ABHI SINGH SERIES",
+  "language": "Hindi",
+  "style": "simple spoken Hindi, documentary storytelling, curious but not sensational",
+  "topics": ["technology", "science", "nature", "history", "world affairs"],
+  "audience": "Hindi-speaking viewers in India",
+  "editorial_rules": [
+    "Separate verified facts, estimates and opinions.",
+    "Use primary sources where possible and cite every factual section.",
+    "Avoid fabricated statistics, quotations, dates and dramatic claims.",
+    "Use a distinct hook that the video genuinely answers.",
+    "Explain technical terms in everyday language.",
+    "Build a clear narrative with context, evidence, counterpoints and conclusion."
+  ]
+}
