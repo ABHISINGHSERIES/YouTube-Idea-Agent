@@ -74,7 +74,7 @@ button{background:#1b3956;color:white;border:1px solid #45627e;border-radius:9px
 
 function showToolResult(id,data){document.getElementById(id).textContent=JSON.stringify(data,null,2)}
 function scoreHookUI(){
- const t=document.getElementById('hookText').value.trim(),w=t.match(/[\\p{L}\\p{N}]+/gu)||[],q=/[?？]|क्यों|कैसे|क्या|असल|सच|why|how|what/i.test(t),specific=/\\d|भारत|दिल्ली|NASA|ISRO|किलोमीटर|साल/i.test(t),stakes=/खतरा|बदल|प्रभाव|गलती|भविष्य|risk|cost|change/i.test(t);
+ const t=document.getElementById('hookText').value.trim(),w=t.match(/[\p{L}\p{N}]+/gu)||[],q=/[?？]|क्यों|कैसे|क्या|असल|सच|why|how|what/i.test(t),specific=/\d|भारत|दिल्ली|NASA|ISRO|किलोमीटर|साल/i.test(t),stakes=/खतरा|बदल|प्रभाव|गलती|भविष्य|risk|cost|change/i.test(t);
  const signals={specificity:Math.min(20,7+(specific?4:0)+(w.length>=9?3:0)),curiosity:5+(q?7:0),stakes:5+(stakes?7:0),clarity:w.length>=7&&w.length<=28?20:w.length<=40?13:7,conciseness:w.length<=22?20:w.length<=32?14:7};
  const score=Object.values(signals).reduce((a,b)=>a+b,0),advice=[];
  if(signals.specificity<14)advice.push('Add a concrete person, place, number or event.');
@@ -85,10 +85,10 @@ function scoreHookUI(){
  showToolResult('hookResult',{score,grade:score>=75?'strong':score>=55?'promising':'needs work',word_count:w.length,signals,improvements:advice,note:'Heuristic score, not a performance prediction.'});
 }
 function lintPackageUI(){
- const title=document.getElementById('videoTitle').value.trim(),thumb=document.getElementById('thumbText').value.trim(),a=new Set((title.toLowerCase().match(/[\\p{L}\\p{N}]+/gu)||[])),b=new Set((thumb.toLowerCase().match(/[\\p{L}\\p{N}]+/gu)||[])),overlap=[...a].filter(x=>b.has(x)),issues=[];
+ const title=document.getElementById('videoTitle').value.trim(),thumb=document.getElementById('thumbText').value.trim(),a=new Set((title.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[])),b=new Set((thumb.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[])),overlap=[...a].filter(x=>b.has(x)),issues=[];
  if(!title)issues.push('Title is empty.');
  if(title.length>70)issues.push('Title is long; test a shorter mobile-friendly version.');
- if((thumb.match(/[\\p{L}\\p{N}]+/gu)||[]).length>5)issues.push('Keep thumbnail copy to 1–5 short words.');
+ if((thumb.match(/[\p{L}\p{N}]+/gu)||[]).length>5)issues.push('Keep thumbnail copy to 1–5 short words.');
  if(overlap.length>=2)issues.push('Title and thumbnail repeat multiple words; make them complementary.');
  if(a.size<4)issues.push('Title may be too vague.');
  if(!issues.length)issues.push('No obvious lint issue. Human-review the visual and factual promise.');
@@ -97,17 +97,17 @@ function lintPackageUI(){
 function parseClock(s){const p=s.trim().replace(',','.').split(':');if(p.length===3)return Number(p[0])*3600+Number(p[1])*60+Number(p[2]);if(p.length===2)return Number(p[0])*60+Number(p[1]);return Number(s)}
 async function analyzeTranscriptUI(){
  const f=document.getElementById('transcriptFile').files[0];if(!f)return showToolResult('transcriptResult',{error:'Choose an SRT or VTT file first.'});
- const raw=await f.text(),re=/(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})\\s*-->\\s*(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})/g,rows=[];let m;
- while((m=re.exec(raw))!==null){const end=raw.indexOf('\\n',m.index);let body=raw.slice(re.lastIndex,end<0?raw.length:end).replace(/<[^>]+>/g,'').replace(/\\[[^\\]]+\\]/g,'').trim();if(body)rows.push({start:parseClock(m[1]),end:parseClock(m[2]),text:body});}
+ const raw=await f.text(),re=/(\d{2}:\d{2}:\d{2}[,.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,.]\d{3})/g,rows=[];let m;
+ while((m=re.exec(raw))!==null){const end=raw.indexOf('\n',m.index);let body=raw.slice(re.lastIndex,end<0?raw.length:end).replace(/<[^>]+>/g,'').replace(/\[[^\]]+\]/g,'').trim();if(body)rows.push({start:parseClock(m[1]),end:parseClock(m[2]),text:body});}
  if(!rows.length)return showToolResult('transcriptResult',{error:'No timestamped SRT/VTT blocks found.'});
  const duration=Math.max(...rows.map(x=>x.end)),chapters=[],edits=[],shorts=[];
  for(let sec=0;sec<duration;sec+=120){const part=rows.filter(x=>x.start>=sec&&x.start<sec+120);if(part.length)chapters.push({time:new Date(sec*1000).toISOString().slice(11,19),label:part.map(x=>x.text).join(' ').slice(0,100)});}
- rows.forEach((x,i)=>{if(x.end-x.start>=25&&x.end-x.start<=65&&(x.text.split(/\\s+/).length)>=20)shorts.push({start:x.start,end:x.end,text:x.text.slice(0,220)});if(i&&x.start-rows[i-1].end>=2.5)edits.push({after:rows[i-1].end,before:x.start,gap_seconds:+(x.start-rows[i-1].end).toFixed(2),action:'Review pause; do not auto-cut.'});});
+ rows.forEach((x,i)=>{if(x.end-x.start>=25&&x.end-x.start<=65&&(x.text.split(/\s+/).length)>=20)shorts.push({start:x.start,end:x.end,text:x.text.slice(0,220)});if(i&&x.start-rows[i-1].end>=2.5)edits.push({after:rows[i-1].end,before:x.start,gap_seconds:+(x.start-rows[i-1].end).toFixed(2),action:'Review pause; do not auto-cut.'});});
  showToolResult('transcriptResult',{segments:rows.length,duration_seconds:duration,chapters,shorts_candidates:shorts.slice(0,25),edit_decisions:edits.slice(0,100),note:'Review transcript context and listen before making edits.'});
 }
 async function analyzeRetentionUI(){
  const f=document.getElementById('retentionFile').files[0];if(!f)return showToolResult('retentionResult',{error:'Choose a CSV file first.'});
- const lines=(await f.text()).trim().split(/\\r?\\n/),headers=lines.shift().split(',').map(x=>x.trim().toLowerCase()),ti=headers.findIndex(x=>['time','timestamp','elapsed_video_time'].includes(x)),ri=headers.findIndex(x=>['retention','audience_retention','percentage'].includes(x));
+ const lines=(await f.text()).trim().split(/\r?\n/),headers=lines.shift().split(',').map(x=>x.trim().toLowerCase()),ti=headers.findIndex(x=>['time','timestamp','elapsed_video_time'].includes(x)),ri=headers.findIndex(x=>['retention','audience_retention','percentage'].includes(x));
  if(ti<0||ri<0)return showToolResult('retentionResult',{error:'CSV needs time and retention columns.'});
  const points=lines.map(line=>line.split(',')).map(c=>({time:c[ti],retention:parseFloat((c[ri]||'').replace('%',''))})).filter(x=>x.time&&Number.isFinite(x.retention)).map(x=>({seconds:parseClock(x.time),retention:x.retention})).sort((a,b)=>a.seconds-b.seconds),drops=[];
  for(let i=1;i<points.length;i++){const d=points[i].retention-points[i-1].retention;if(d<=-5)drops.push({from_seconds:points[i-1].seconds,to_seconds:points[i].seconds,drop_percentage_points:d,priority:d<=-10?'high':'review'});}
