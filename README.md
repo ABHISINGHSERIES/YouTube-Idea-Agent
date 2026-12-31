@@ -6,7 +6,7 @@ A research-assisted daily idea and Hindi script desk for ABHI SINGH SERIES.
 - Collects fresh topics from Google News RSS and YouTube search (when a YouTube Data API key is configured).
 - Scores ideas using freshness, channel fit, evidence signals and competition proxies. Scores are estimates, not view guarantees.
 - Generates five Hindi documentary-style ideas and structured scripts with Gemini.
-- Publishes the latest report to the GitHub Pages dashboard.
+- Publishes the latest report JSON to the Render-hosted dashboard.
 - Emails the daily report using SMTP.
 - Runs daily at 08:00 Asia/Kolkata (02:30 UTC) through GitHub Actions; also supports manual runs.
 
