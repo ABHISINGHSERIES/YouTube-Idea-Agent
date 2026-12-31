@@ -11,18 +11,117 @@ h1{font-size:clamp(25px,4vw,38px);margin:0 0 6px}header p{margin:0;color:var(--m
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat,.idea{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.stat strong{display:block;font-size:23px}.muted{color:var(--muted)}.idea{margin:14px 0}.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.rank{color:var(--accent);font-weight:800}.score{margin-left:auto;border:1px solid #38536c;border-radius:20px;padding:3px 11px;color:var(--accent)}
 h2{font-size:21px;margin:8px 0}h3{font-size:16px;margin:16px 0 4px}.hook{font-size:17px;color:#d7eaff}.script{white-space:pre-wrap;color:#e0e8f5}.sources a{color:var(--accent);overflow-wrap:anywhere}.sources li{margin:5px 0}
 button{background:#1b3956;color:white;border:1px solid #45627e;border-radius:9px;padding:9px 14px;cursor:pointer}button:hover{background:#244d70}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.error{padding:20px;border:1px dashed #53657d;border-radius:12px;color:var(--muted)}
-@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.idea{padding:14px}}
+
+.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.toolcard{background:#0e192b;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.toolcard label{display:block;color:var(--muted);font-size:13px;margin:8px 0 4px}
+.toolcard input,.toolcard textarea{width:100%;max-width:100%;background:#0a1321;color:var(--text);border:1px solid #40516a;border-radius:8px;padding:9px;font:inherit;margin:4px 0 9px}
+.toolcard input[type=file]{font-size:12px}
+.toolresult{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7eaff;font-size:12px;max-height:260px;overflow:auto}
+@media(max-width:700px){.toolgrid{grid-template-columns:1fr}}
+\n@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.idea{padding:14px}}
 </style></head>
 <body>
 <header><h1>🎬 YouTube Idea Agent</h1><p>Daily research desk for ABHI SINGH SERIES · Hindi documentary ideas and scripts</p></header>
 <main>
 <div class="toolbar"><button onclick="loadReport()">↻ Refresh report</button><span id="updated" class="muted">Loading latest report…</span></div>
 <section class="stats"><div class="stat"><span class="muted">Ideas today</span><strong id="count">—</strong></div><div class="stat"><span class="muted">Research items</span><strong id="sources">—</strong></div><div class="stat"><span class="muted">AI scripts</span><strong id="ai">—</strong></div></section>
-<div id="ideas"><div class="error">The first report will appear after the GitHub Actions workflow completes successfully.</div></div>
+
+<section class="idea" aria-labelledby="creator-tools-title">
+ <h2 id="creator-tools-title">Creator Intelligence Studio</h2>
+ <p class="muted">Private, browser-side tools for hooks, packaging, transcripts, retention and competitor outliers. Uploaded files are processed in this browser only.</p>
+ <div class="toolgrid">
+  <div class="toolcard">
+   <h3>Hook score</h3>
+   <label for="hookText">Opening line / hook</label>
+   <textarea id="hookText" rows="3" placeholder="अपनी वीडियो की पहली लाइन यहाँ लिखें"></textarea>
+   <button onclick="scoreHookUI()">Score hook</button>
+   <pre id="hookResult" class="toolresult" aria-live="polite"></pre>
+  </div>
+  <div class="toolcard">
+   <h3>Title + thumbnail lint</h3>
+   <label for="videoTitle">Video title</label><input id="videoTitle" placeholder="Video title">
+   <label for="thumbText">Thumbnail text</label><input id="thumbText" placeholder="1–5 short words">
+   <button onclick="lintPackageUI()">Check pairing</button>
+   <pre id="packageResult" class="toolresult" aria-live="polite"></pre>
+  </div>
+  <div class="toolcard">
+   <h3>Transcript → chapters, edit notes & Shorts</h3>
+   <input id="transcriptFile" type="file" accept=".srt,.vtt,text/plain">
+   <button onclick="analyzeTranscriptUI()">Analyze transcript</button>
+   <pre id="transcriptResult" class="toolresult" aria-live="polite"></pre>
+  </div>
+  <div class="toolcard">
+   <h3>Audience retention reader</h3>
+   <p class="muted">CSV columns: time,retention (or timestamp,percentage).</p>
+   <input id="retentionFile" type="file" accept=".csv,text/csv">
+   <button onclick="analyzeRetentionUI()">Find drop-offs</button>
+   <pre id="retentionResult" class="toolresult" aria-live="polite"></pre>
+  </div>
+  <div class="toolcard">
+   <h3>Competitor outlier reader</h3>
+   <p class="muted">JSON array with channel and views fields. Compares each video with its channel's sample median.</p>
+   <input id="outlierFile" type="file" accept=".json,application/json">
+   <button onclick="analyzeOutliersUI()">Rank outliers</button>
+   <pre id="outlierResult" class="toolresult" aria-live="polite"></pre>
+  </div>
+ </div>
+</section>
+\n<div id="ideas"><div class="error">The first report will appear after the GitHub Actions workflow completes successfully.</div></div>
 <p class="muted">Opportunity scores are editorial estimates, not predictions of views or revenue. Verify claims and sources before publishing.</p>
 </main>
 <script>
-async function loadReport(){
+
+function showToolResult(id,data){document.getElementById(id).textContent=JSON.stringify(data,null,2)}
+function scoreHookUI(){
+ const t=document.getElementById('hookText').value.trim(),w=t.match(/[\\p{L}\\p{N}]+/gu)||[],q=/[?？]|क्यों|कैसे|क्या|असल|सच|why|how|what/i.test(t),specific=/\\d|भारत|दिल्ली|NASA|ISRO|किलोमीटर|साल/i.test(t),stakes=/खतरा|बदल|प्रभाव|गलती|भविष्य|risk|cost|change/i.test(t);
+ const signals={specificity:Math.min(20,7+(specific?4:0)+(w.length>=9?3:0)),curiosity:5+(q?7:0),stakes:5+(stakes?7:0),clarity:w.length>=7&&w.length<=28?20:w.length<=40?13:7,conciseness:w.length<=22?20:w.length<=32?14:7};
+ const score=Object.values(signals).reduce((a,b)=>a+b,0),advice=[];
+ if(signals.specificity<14)advice.push('Add a concrete person, place, number or event.');
+ if(signals.curiosity<12)advice.push('Open a clear question or unresolved tension.');
+ if(signals.stakes<12)advice.push('Show what changes and why viewers should care.');
+ if(signals.clarity<14)advice.push('Shorten it and use simple spoken Hindi.');
+ if(!advice.length)advice.push('Strong draft. Ensure the video delivers what the hook promises.');
+ showToolResult('hookResult',{score,grade:score>=75?'strong':score>=55?'promising':'needs work',word_count:w.length,signals,improvements:advice,note:'Heuristic score, not a performance prediction.'});
+}
+function lintPackageUI(){
+ const title=document.getElementById('videoTitle').value.trim(),thumb=document.getElementById('thumbText').value.trim(),a=new Set((title.toLowerCase().match(/[\\p{L}\\p{N}]+/gu)||[])),b=new Set((thumb.toLowerCase().match(/[\\p{L}\\p{N}]+/gu)||[])),overlap=[...a].filter(x=>b.has(x)),issues=[];
+ if(!title)issues.push('Title is empty.');
+ if(title.length>70)issues.push('Title is long; test a shorter mobile-friendly version.');
+ if((thumb.match(/[\\p{L}\\p{N}]+/gu)||[]).length>5)issues.push('Keep thumbnail copy to 1–5 short words.');
+ if(overlap.length>=2)issues.push('Title and thumbnail repeat multiple words; make them complementary.');
+ if(a.size<4)issues.push('Title may be too vague.');
+ if(!issues.length)issues.push('No obvious lint issue. Human-review the visual and factual promise.');
+ showToolResult('packageResult',{title_length:title.length,overlap,issues});
+}
+function parseClock(s){const p=s.trim().replace(',','.').split(':');if(p.length===3)return Number(p[0])*3600+Number(p[1])*60+Number(p[2]);if(p.length===2)return Number(p[0])*60+Number(p[1]);return Number(s)}
+async function analyzeTranscriptUI(){
+ const f=document.getElementById('transcriptFile').files[0];if(!f)return showToolResult('transcriptResult',{error:'Choose an SRT or VTT file first.'});
+ const raw=await f.text(),re=/(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})\\s*-->\\s*(\\d{2}:\\d{2}:\\d{2}[,.]\\d{3})/g,rows=[];let m;
+ while((m=re.exec(raw))!==null){const end=raw.indexOf('\\n',m.index);let body=raw.slice(re.lastIndex,end<0?raw.length:end).replace(/<[^>]+>/g,'').replace(/\\[[^\\]]+\\]/g,'').trim();if(body)rows.push({start:parseClock(m[1]),end:parseClock(m[2]),text:body});}
+ if(!rows.length)return showToolResult('transcriptResult',{error:'No timestamped SRT/VTT blocks found.'});
+ const duration=Math.max(...rows.map(x=>x.end)),chapters=[],edits=[],shorts=[];
+ for(let sec=0;sec<duration;sec+=120){const part=rows.filter(x=>x.start>=sec&&x.start<sec+120);if(part.length)chapters.push({time:new Date(sec*1000).toISOString().slice(11,19),label:part.map(x=>x.text).join(' ').slice(0,100)});}
+ rows.forEach((x,i)=>{if(x.end-x.start>=25&&x.end-x.start<=65&&(x.text.split(/\\s+/).length)>=20)shorts.push({start:x.start,end:x.end,text:x.text.slice(0,220)});if(i&&x.start-rows[i-1].end>=2.5)edits.push({after:rows[i-1].end,before:x.start,gap_seconds:+(x.start-rows[i-1].end).toFixed(2),action:'Review pause; do not auto-cut.'});});
+ showToolResult('transcriptResult',{segments:rows.length,duration_seconds:duration,chapters,shorts_candidates:shorts.slice(0,25),edit_decisions:edits.slice(0,100),note:'Review transcript context and listen before making edits.'});
+}
+async function analyzeRetentionUI(){
+ const f=document.getElementById('retentionFile').files[0];if(!f)return showToolResult('retentionResult',{error:'Choose a CSV file first.'});
+ const lines=(await f.text()).trim().split(/\\r?\\n/),headers=lines.shift().split(',').map(x=>x.trim().toLowerCase()),ti=headers.findIndex(x=>['time','timestamp','elapsed_video_time'].includes(x)),ri=headers.findIndex(x=>['retention','audience_retention','percentage'].includes(x));
+ if(ti<0||ri<0)return showToolResult('retentionResult',{error:'CSV needs time and retention columns.'});
+ const points=lines.map(line=>line.split(',')).map(c=>({time:c[ti],retention:parseFloat((c[ri]||'').replace('%',''))})).filter(x=>x.time&&Number.isFinite(x.retention)).map(x=>({seconds:parseClock(x.time),retention:x.retention})).sort((a,b)=>a.seconds-b.seconds),drops=[];
+ for(let i=1;i<points.length;i++){const d=points[i].retention-points[i-1].retention;if(d<=-5)drops.push({from_seconds:points[i-1].seconds,to_seconds:points[i].seconds,drop_percentage_points:d,priority:d<=-10?'high':'review'});}
+ showToolResult('retentionResult',{points:points.length,drop_zones:drops.sort((a,b)=>a.drop_percentage_points-b.drop_percentage_points).slice(0,20),note:'Export values only; drops do not prove why viewers left.'});
+}
+async function analyzeOutliersUI(){
+ const f=document.getElementById('outlierFile').files[0];if(!f)return showToolResult('outlierResult',{error:'Choose a JSON file first.'});
+ try{const videos=JSON.parse(await f.text()),groups={};videos.forEach(v=>{const c=v.channel||v.channel_title||'Unknown',n=Number(v.views);if(Number.isFinite(n)&&n>=0)(groups[c]??=[]).push(n);});
+ const med={};Object.entries(groups).forEach(([c,a])=>{a.sort((x,y)=>x-y);med[c]=a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2;});
+ const ranked=videos.map(v=>{const c=v.channel||v.channel_title||'Unknown',n=Number(v.views);return {...v,channel_median_views:med[c],outlier_multiple:med[c]>0?+(n/med[c]).toFixed(2):null};}).filter(v=>v.outlier_multiple!==null).sort((a,b)=>b.outlier_multiple-a.outlier_multiple);
+ showToolResult('outlierResult',{channels_compared:Object.keys(med).length,videos_scored:ranked.length,outliers:ranked.slice(0,25),note:'Uses only the supplied sample. Account for video age and sample size.'});
+ }catch(e){showToolResult('outlierResult',{error:'Invalid JSON: '+e.message});}
+}
+\nasync function loadReport(){
  const box=document.getElementById('ideas');
  try{
   const r=await fetch('./data/latest.json?ts='+Date.now(),{cache:'no-store'});
