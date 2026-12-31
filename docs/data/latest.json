@@ -1,8 +1,101 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-12-31T10:47:39.760650+00:00",
+  "timezone": "Asia/Kolkata",
   "channel": "ABHI SINGH SERIES",
-  "research_sources_count": 0,
+  "research_sources_count": 35,
+  "youtube_api_enabled": false,
   "ai_scripts_enabled": false,
-  "ideas": [],
-  "methodology": "Run the daily workflow to publish the first report."
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "2026 Edition of Technology Dialogue concludes with key takeaways for leveraging technological convergence",
+      "hook": "एक ऐसी कहानी, जिसके पीछे की असली वजह शायद आपने कभी नहीं सुनी होगी।",
+      "why_now": "यह विषय हाल की सार्वजनिक रिपोर्टिंग में सामने आया है।",
+      "audience_angle": "सरल हिंदी में इसके पीछे का विज्ञान, इतिहास और भारत से जुड़ा पहलू समझाएँ।",
+      "score": 75,
+      "competition": "अभी सत्यापित नहीं",
+      "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
+      "sources": [
+        {
+          "title": "2026 Edition of Technology Dialogue concludes with key takeaways for leveraging technological convergence - Press Information Bureau",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1wMWNDbUpqTTBoaGM5dXRRUXNFVU5KSG1aamJqaGRraDZDZEpRVHdLQnBYMjF4OXNobVBiVHoyZlZoT2VEZUFIMXN1b0dJWjRfZThnMnJtWTlwbER1Wkk0WGgwWXAzdTlxUnd0ZWtWWTRTU2ZwclRPMFJKSQ?oc=5",
+          "published": "Thu, 03 Dec 2026 08:00:00 GMT",
+          "source": "Press Information Bureau"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "National Science Day: A nation that builds, leads",
+      "hook": "एक ऐसी कहानी, जिसके पीछे की असली वजह शायद आपने कभी नहीं सुनी होगी।",
+      "why_now": "यह विषय हाल की सार्वजनिक रिपोर्टिंग में सामने आया है।",
+      "audience_angle": "सरल हिंदी में इसके पीछे का विज्ञान, इतिहास और भारत से जुड़ा पहलू समझाएँ।",
+      "score": 72,
+      "competition": "अभी सत्यापित नहीं",
+      "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
+      "sources": [
+        {
+          "title": "National Science Day: A nation that builds, leads - The New Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTmxjakh1MFZIN184U0xTNHl0MmgwOFFTMU5tc3ZONk1kOUlTMWJ5ZVlMUWNTa1dZRDZhX24zZnpOdjJnTXE2SFBLYW5ReG9ud2pPMmpaVTg4aGo3STZFcTd5cVc4LTh6VHVLLVFPalNrQW5MSTdIRUM5N01JT1RQRFZQaF83ZnlDa2JGc0VhZXVPaVUwMktXOW0wbEd5ZTZsbHcxRFFwcUVMWU9qdnoyODVRYkNWalE1WGpSWXZzNVNkVFI10gHSAUFVX3lxTFBKUkpHc1ZnaVJaZ0JqbW9yTG1tWEpBdGJ0QUxUcjAxUVdxcV9UZzNBSHJHaFp0cS0xaUZxU283WHZhVXY1d3ZfSVV4VDVEVU42WWhlQk1fTnFoYkZtWmEyeTlnSjhKV3pzTDBiLTJfSkFYM3BJLWlUSVdSUWRoSjY2MVFjUml3T2JySDlQVGFsNndwY3RVajlTMU5zNUFza1BJTnFaay1nb2ZaSnQ3VVhuUm5yeGEwZlBldVhGa2lSM3daYnhxYjhJeVc4T2g4b01wZw?oc=5",
+          "published": "Fri, 27 Feb 2026 08:00:00 GMT",
+          "source": "The New Indian Express"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "India must embrace the technology, innovate boldly and lead the world in creating them: PM Modi",
+      "hook": "एक ऐसी कहानी, जिसके पीछे की असली वजह शायद आपने कभी नहीं सुनी होगी।",
+      "why_now": "यह विषय हाल की सार्वजनिक रिपोर्टिंग में सामने आया है।",
+      "audience_angle": "सरल हिंदी में इसके पीछे का विज्ञान, इतिहास और भारत से जुड़ा पहलू समझाएँ।",
+      "score": 69,
+      "competition": "अभी सत्यापित नहीं",
+      "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
+      "sources": [
+        {
+          "title": "India must embrace the technology, innovate boldly and lead the world in creating them: PM Modi - NarendraModi.in",
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQUlJpU3hGal9vQ2pfa1BsUnJYQlNzLUNsaFpxbnJzYlJwelQxamJULXNpbG5vWHNqY2VLdzJrdjF0aHU0a0luRkMxSDZLc0tScERrYUlGTzRRbTlXTld4VWo1dE11OWlkckZhY0FxQ09jeG84T0NkcWFuMzVacFgtaDdtS09qM3pUQjZmb01Xb2FOR3Q1QktpeEFNa25XY2d6andSR0JGX2E3Zmw5SHZVTWFsZHlHXy1kTmtTMzhJNFNXVXBfckhnYTdFZjN0WV80NEJEWnd6TXp0Tlg3VmRMWThsLS1ySXNMc0RNRWV3?oc=5",
+          "published": "Tue, 27 Oct 2026 07:00:00 GMT",
+          "source": "NarendraModi.in"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Top 5 Science and Tech Achievements at India Book Of Records",
+      "hook": "एक ऐसी कहानी, जिसके पीछे की असली वजह शायद आपने कभी नहीं सुनी होगी।",
+      "why_now": "यह विषय हाल की सार्वजनिक रिपोर्टिंग में सामने आया है।",
+      "audience_angle": "सरल हिंदी में इसके पीछे का विज्ञान, इतिहास और भारत से जुड़ा पहलू समझाएँ।",
+      "score": 66,
+      "competition": "अभी सत्यापित नहीं",
+      "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
+      "sources": [
+        {
+          "title": "Top 5 Science and Tech Achievements at India Book Of Records - India Book of Records",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMl9CTzJHbVJrT0tLWU0xVDNKdkNKRXFPWm9BMDJQd1NEQktvQkFtdWZGakMxVGFlMmxjNVFlb2YtRERkRFVvczFrbG5rWThsLUloczFmTURnT0p3TUhJVU00VU8zOXFELW92OWlxTnRwRUNvc2RKRUF2Rkd1YTV5Q1JVMmN4cmVra1l5OUdpM01sdS1HSmc?oc=5",
+          "published": "Mon, 04 May 2026 07:00:00 GMT",
+          "source": "India Book of Records"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "PM inaugurates Emerging Science, Technology and Innovation Conclave 2026",
+      "hook": "एक ऐसी कहानी, जिसके पीछे की असली वजह शायद आपने कभी नहीं सुनी होगी।",
+      "why_now": "यह विषय हाल की सार्वजनिक रिपोर्टिंग में सामने आया है।",
+      "audience_angle": "सरल हिंदी में इसके पीछे का विज्ञान, इतिहास और भारत से जुड़ा पहलू समझाएँ।",
+      "score": 63,
+      "competition": "अभी सत्यापित नहीं",
+      "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
+      "sources": [
+        {
+          "title": "PM inaugurates Emerging Science, Technology and Innovation Conclave 2026 - PM India",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOblYyR0RiQXI3UjhZRHlCNmpkT2Y4SW9hcGtERVY4Rl8wLWE5Z3NSenBtV05ackx4Y1ZnUHI2eFZBX09NTE1JbmxCam9nbi1PeE5naUQ4RzFheWxPeGFmT1FZVldlTGhaWTlmWkZNRWRCQXVOSlplbTdybkluMUpnMmZZMWx0US1sQTBnSzlrSnZOXzFzX1FzMEdUQ3pNaDNOZVZJcVZuSmYwTzJJWmVncHpsaGVzdw?oc=5",
+          "published": "Tue, 27 Oct 2026 07:00:00 GMT",
+          "source": "PM India"
+        }
+      ]
+    }
+  ],
+  "methodology": "Public Google News RSS and optional YouTube Data API search. Opportunity scores are editorial estimates, not predictions. Verify facts independently before publishing."
 }
