@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 FILLERS = {"um", "uh", "erm", "you know", "like", "basically", "actually"}
-TIME_RE = re.compile(r"(?:(\d{1,2}):)?(\d{1,2}):(\d{2})[,.](\d{3})")
+TIME_RE = re.compile(r"(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:[,.](\d{1,3}))?")
 SRT_RE = re.compile(r"(?P<start>\d{1,2}:\d{2}:\d{2}[,.]\d{3})\s*-->\s*(?P<end>\d{1,2}:\d{2}:\d{2}[,.]\d{3})")
 
 def load_json(path: str) -> Any:
@@ -69,7 +69,8 @@ def to_seconds(value: str) -> float:
     m = TIME_RE.fullmatch(value.strip())
     if not m: raise ValueError(f"Unsupported timestamp: {value}")
     h, minute, second, ms = m.groups()
-    return (int(h or 0) * 3600) + int(minute) * 60 + int(second) + int(ms) / 1000
+    fraction = float("0." + ms) if ms else 0.0
+    return (int(h or 0) * 3600) + int(minute) * 60 + int(second) + fraction
 
 def parse_transcript(text: str) -> list[dict]:
     blocks = re.split(r"\n\s*\n", text.strip())
