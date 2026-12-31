@@ -193,8 +193,10 @@ def email_report(report: dict) -> bool:
     password = os.getenv("SMTP_APP_PASSWORD", "")
     recipient = os.getenv("REPORT_TO", "")
     if not all([user, password, recipient]):
+        EMAIL_STATUS["configured"] = False
         print("Email skipped: SMTP_USER, SMTP_APP_PASSWORD and REPORT_TO must be configured.")
         return False
+    EMAIL_STATUS["configured"] = True
     date = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d %b %Y")
     msg = email.message.EmailMessage()
     msg["Subject"] = f"Daily YouTube Ideas — {date}"
@@ -210,11 +212,17 @@ def email_report(report: dict) -> bool:
         lines.append("\n" + "="*65 + "\n")
     lines.append("Scores are editorial estimates, not guarantees. Verify all claims before publishing.")
     msg.set_content("\n".join(lines))
-    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as server:
-        server.starttls()
-        server.login(user, password)
-        server.send_message(msg)
-    return True
+    try:
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as server:
+            server.starttls()
+            server.login(user, password)
+            server.send_message(msg)
+        EMAIL_STATUS["sent"] = True
+        EMAIL_STATUS["error"] = None
+        return True
+    except Exception as e:
+        EMAIL_STATUS["error"] = str(e)[:300]
+        raise
 
 def main():
     report = build_report()
