@@ -13,6 +13,9 @@ import subprocess
 from typing import Any
 
 DEFAULT_CHANNELS = ("youtube", "bilibili", "v2ex", "web", "github")
+SAFE_ENV_KEYS = (
+    "PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "SSL_CERT_FILE", "SSL_CERT_DIR"
+)
 QUERIES = {
     "youtube": (
         "science technology documentary trending India",
@@ -47,7 +50,9 @@ def _enabled() -> bool:
 
 
 def _run(command: list[str], timeout: int) -> dict[str, Any]:
-    """Run a JSON-mode Agent Reach command without logging stdout/stderr."""
+    """Run a JSON-mode Agent Reach command with a secret-free environment."""
+    safe_env = {key: os.environ[key] for key in SAFE_ENV_KEYS if os.environ.get(key)}
+    safe_env.update({"NO_COLOR": "1", "PYTHONUTF8": "1"})
     try:
         proc = subprocess.run(
             command,
@@ -55,7 +60,7 @@ def _run(command: list[str], timeout: int) -> dict[str, Any]:
             text=True,
             timeout=timeout,
             check=False,
-            env={**os.environ, "NO_COLOR": "1"},
+            env=safe_env,
         )
     except subprocess.TimeoutExpired:
         return {"ok": False, "error": {"code": "TIMEOUT"}}
