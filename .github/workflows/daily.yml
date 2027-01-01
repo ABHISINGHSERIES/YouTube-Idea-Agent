@@ -2,6 +2,9 @@ name: Daily YouTube Idea Research
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/data/latest.json"
+      - ".agent_state.md"
   schedule:
     - cron: "30 2 * * *"
   workflow_dispatch:
