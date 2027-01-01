@@ -33,12 +33,12 @@ jobs:
       - name: Download and verify Agent Reach (pinned release)
         continue-on-error: true
         run: |
-          curl --fail --location --silent --show-error \
+          curl --fail --location --silent --show-error --connect-timeout 20 --max-time 180 \
             https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.3/agent-reach.zip \
             --output "$RUNNER_TEMP/agent-reach.zip"
           echo "6a6753a511f53756d61d197d93e77b385d49979e9dbca44f2c76257754ccf12f  $RUNNER_TEMP/agent-reach.zip" | sha256sum --check
-          uv tool install "$RUNNER_TEMP/agent-reach.zip"
-          agent-reach setup --text
+          timeout 300s uv tool install "$RUNNER_TEMP/agent-reach.zip"
+          timeout 300s agent-reach setup --text
           agent-reach doctor --text || true
       - name: Install Python dependencies
         run: pip install -r requirements.txt
