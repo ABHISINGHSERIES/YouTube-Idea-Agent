@@ -27,7 +27,7 @@ def _collect_sources_with_agent_reach():
     seen_titles = set()
     seen_urls = set()
     for item in [*existing, *extra]:
-        title_key = re.sub(r"\\W+", "", str(item.get("title", "")).lower())
+        title_key = re.sub(r"\W+", "", str(item.get("title", "")).lower())
         url_key = str(item.get("url", "")).split("?")[0].lower()
         if (title_key and title_key in seen_titles) or (url_key and url_key in seen_urls):
             continue
