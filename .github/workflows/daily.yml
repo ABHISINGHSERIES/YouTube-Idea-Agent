@@ -67,5 +67,7 @@ jobs:
           git add docs/data/latest.json
           if ! git diff --cached --quiet; then
             git commit -m "Update daily YouTube research report [skip ci]"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
