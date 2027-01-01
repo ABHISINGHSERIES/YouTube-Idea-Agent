@@ -10,21 +10,37 @@ concurrency:
   group: youtube-idea-research
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   research:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Download and verify Agent Reach (pinned release)
+        continue-on-error: true
+        run: |
+          curl --fail --location --silent --show-error --connect-timeout 20 --max-time 180 \
+            https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.3/agent-reach.zip \
+            --output "$RUNNER_TEMP/agent-reach.zip"
+          echo "6a6753a511f53756d61d197d93e77b385d49979e9dbca44f2c76257754ccf12f  $RUNNER_TEMP/agent-reach.zip" | sha256sum --check
+          timeout 300s uv tool install "$RUNNER_TEMP/agent-reach.zip"
+          timeout 300s agent-reach setup --text
+          agent-reach doctor --text || true
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Research topics and write scripts
         env:
@@ -34,9 +50,15 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
           REPORT_TO: ${{ secrets.REPORT_TO }}
-        run: python research.py
+          AGENT_REACH_ENABLED: "true"
+          AGENT_REACH_TIMEOUT: "45"
+          AGENT_REACH_MAX_RESULTS: "5"
+        run: python agent_reach_runner.py
       - name: Commit latest report
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh auth setup-git
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/latest.json

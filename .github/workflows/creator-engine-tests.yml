@@ -15,9 +15,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile
-        run: python -m py_compile creator_engine.py
+      - name: Compile research and creator modules
+        run: python -m py_compile creator_engine.py research.py agent_reach_research.py agent_reach_runner.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: CLI smoke test
         run: python creator_engine.py hook-score "ISRO ने चाँद पर यह कदम क्यों उठाया?"
+  agent-reach-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Download and verify pinned Agent Reach
+        run: |
+          curl --fail --location --silent --show-error --connect-timeout 20 --max-time 180 \
+            https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.3/agent-reach.zip \
+            --output "$RUNNER_TEMP/agent-reach.zip"
+          echo "6a6753a511f53756d61d197d93e77b385d49979e9dbca44f2c76257754ccf12f  $RUNNER_TEMP/agent-reach.zip" | sha256sum --check
+          timeout 300s uv tool install "$RUNNER_TEMP/agent-reach.zip"
+      - name: Verify CLI and public default channels
+        run: |
+          agent-reach version
+          agent-reach channels > "$RUNNER_TEMP/agent-reach-channels.json"
+          python -c "import json,os; p=json.load(open(os.environ['RUNNER_TEMP']+'/agent-reach-channels.json')); c={x['name']:x for x in p['channels']}; required={'youtube','bilibili','v2ex','web','github'}; missing=required-set(c); assert not missing, f'Missing channels: {sorted(missing)}'; assert all(c[n]['level']=='default' for n in required); print('Verified public/default channels:', ', '.join(sorted(required)))"
