@@ -52,13 +52,21 @@ class AgentReachAdapterTests(unittest.TestCase):
             response(search),
             response(search),
         ]
-        with patch.dict("os.environ", {"AGENT_REACH_ENABLED": "true"}):
+        with patch.dict("os.environ", {
+            "AGENT_REACH_ENABLED": "true",
+            "GEMINI_API_KEY": "must-not-be-forwarded",
+            "YOUTUBE_API_KEY": "must-not-be-forwarded",
+        }):
             items, status = adapter.collect_agent_reach_sources()
 
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["source"], "Agent Reach / youtube")
         self.assertEqual(status["results_count"], 1)
         self.assertIn("youtube", status["channels_checked"])
+        for call in run.call_args_list:
+            child_env = call.kwargs["env"]
+            self.assertNotIn("GEMINI_API_KEY", child_env)
+            self.assertNotIn("YOUTUBE_API_KEY", child_env)
 
     @patch.object(adapter.shutil, "which", return_value="/usr/bin/agent-reach")
     @patch.object(adapter.subprocess, "run")
