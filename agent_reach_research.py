@@ -1,8 +1,7 @@
 """Optional, read-only Agent Reach discovery adapter.
 
-Only public/default channels are queried in CI. Authenticated browser channels
-(Reddit, X, XiaoHongShu, etc.) are intentionally excluded: CI must not store
-personal browser cookies or reuse a user's logged-in session.
+Hosted CI uses public/default channels only. Authenticated browser channels are
+not configured, and no personal cookies or browser sessions are imported.
 """
 from __future__ import annotations
 
@@ -27,10 +26,13 @@ QUERIES = {
         "科技 科普 人工智能",
         "自然 科学 探索",
     ),
-    "v2ex": ("AI technology science",),
+    "v2ex": (),
     "web": (
         "latest science technology discoveries India",
         "space nature history research developments",
+        "site:reddit.com/r science technology AI trends",
+        "site:xiaohongshu.com/explore 科技 科普 人工智能",
+        "site:x.com science technology trends",
     ),
     "github": ("open source AI science visualization tools",),
 }
@@ -107,8 +109,29 @@ def _normalize(item: dict[str, Any], channel: str) -> dict[str, Any] | None:
     }
 
 
+def _append_results(
+    payload: dict[str, Any], channel: str, sources: list[dict[str, Any]], seen: set[str]
+) -> None:
+    items = payload.get("items", [])
+    if not isinstance(items, list):
+        return
+    for raw in items:
+        if not isinstance(raw, dict):
+            continue
+        item = _normalize(raw, channel)
+        if not item:
+            continue
+        key = item["url"].split("?")[0].lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        sources.append(item)
+        if len(sources) >= 40:
+            break
+
+
 def collect_agent_reach_sources() -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Search available public channels; return normalized sources and safe status."""
+    """Search public channels and return normalized sources plus safe status."""
     status: dict[str, Any] = {
         "enabled": _enabled(),
         "installed": False,
@@ -152,11 +175,39 @@ def collect_agent_reach_sources() -> tuple[list[dict[str, Any]], dict[str, Any]]
         if not config:
             continue
         actions = config.get("actions", [])
+        if not isinstance(actions, list):
+            continue
+
+        if channel == "v2ex":
+            hot = next(
+                (a for a in actions if isinstance(a, dict) and a.get("name") == "hot"),
+                None,
+            )
+            if not hot:
+                continue
+            status["channels_checked"].append(channel)
+            payload = _run(
+                [executable, "v2ex", "hot", "--limit", str(max_results)],
+                timeout=timeout,
+            )
+            if payload.get("ok"):
+                _append_results(payload, channel, sources, seen)
+            else:
+                status["errors"].append({
+                    "stage": channel,
+                    "code": payload.get("error", {}).get("code", "SEARCH_FAILED"),
+                })
+            continue
+
         search = next(
             (a for a in actions if isinstance(a, dict) and a.get("name") == "search"),
             None,
         )
-        params = {p.get("name") for p in (search or {}).get("params", []) if isinstance(p, dict)}
+        params = {
+            p.get("name")
+            for p in (search or {}).get("params", [])
+            if isinstance(p, dict)
+        }
         if not search or "query" not in params:
             continue
 
@@ -171,23 +222,7 @@ def collect_agent_reach_sources() -> tuple[list[dict[str, Any]], dict[str, Any]]
                 if not any(e.get("stage") == channel and e.get("code") == code for e in status["errors"]):
                     status["errors"].append({"stage": channel, "code": str(code)[:80]})
                 continue
-
-            items = payload.get("items", [])
-            if not isinstance(items, list):
-                continue
-            for raw in items:
-                if not isinstance(raw, dict):
-                    continue
-                item = _normalize(raw, channel)
-                if not item:
-                    continue
-                key = item["url"].split("?")[0].lower()
-                if key in seen:
-                    continue
-                seen.add(key)
-                sources.append(item)
-                if len(sources) >= 40:
-                    break
+            _append_results(payload, channel, sources, seen)
             if len(sources) >= 40:
                 break
         if len(sources) >= 40:
