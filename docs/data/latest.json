@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T08:09:13.893264+00:00",
+  "generated_at": "2027-01-01T08:15:51.330735+00:00",
   "timezone": "Asia/Kolkata",
   "channel": "ABHI SINGH SERIES",
-  "research_sources_count": 48,
+  "research_sources_count": 63,
   "youtube_api_enabled": false,
   "youtube_api_configured": true,
   "youtube_api_error": "HTTP Error 403: Forbidden",
@@ -112,10 +112,11 @@
     "channels_checked": [
       "youtube",
       "bilibili",
+      "v2ex",
       "web",
       "github"
     ],
-    "results_count": 13,
+    "results_count": 28,
     "errors": [
       {
         "stage": "web",
@@ -125,10 +126,11 @@
   },
   "agent_reach_enabled": true,
   "agent_reach_installed": true,
-  "agent_reach_results_count": 13,
+  "agent_reach_results_count": 28,
   "agent_reach_channels": [
     "youtube",
     "bilibili",
+    "v2ex",
     "web",
     "github"
   ]
