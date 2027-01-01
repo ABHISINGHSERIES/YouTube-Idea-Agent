@@ -16,6 +16,7 @@ permissions:
 jobs:
   research:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,10 +30,14 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-      - name: Install Agent Reach (pinned release)
+      - name: Download and verify Agent Reach (pinned release)
         continue-on-error: true
         run: |
-          uv tool install https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.3/agent-reach.zip
+          curl --fail --location --silent --show-error \
+            https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.3/agent-reach.zip \
+            --output "$RUNNER_TEMP/agent-reach.zip"
+          echo "6a6753a511f53756d61d197d93e77b385d49979e9dbca44f2c76257754ccf12  $RUNNER_TEMP/agent-reach.zip" | sha256sum --check
+          uv tool install "$RUNNER_TEMP/agent-reach.zip"
           agent-reach setup --text
           agent-reach doctor --text || true
       - name: Install Python dependencies
