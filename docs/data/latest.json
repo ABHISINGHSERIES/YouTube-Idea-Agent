@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T14:35:51.548555+00:00",
+  "generated_at": "2027-01-01T08:09:13.893264+00:00",
   "timezone": "Asia/Kolkata",
   "channel": "ABHI SINGH SERIES",
-  "research_sources_count": 35,
+  "research_sources_count": 48,
   "youtube_api_enabled": false,
   "youtube_api_configured": true,
   "youtube_api_error": "HTTP Error 403: Forbidden",
@@ -24,10 +24,10 @@
       "script": "ओपनिंग: आज हम एक ऐसे विषय को समझेंगे जो दुनिया में चर्चा में है।\n\nमुख्य भाग: पहले इसकी पृष्ठभूमि समझते हैं। फिर देखते हैं कि यह क्यों महत्वपूर्ण है, इसके पीछे कौन-से तथ्य हैं और आम लोगों पर इसका क्या असर पड़ सकता है। हर दावे को भरोसेमंद स्रोत से जाँचें।\n\nनिष्कर्ष: इस कहानी से हमें क्या सीख मिलती है? अपनी राय कमेंट में बताइए।",
       "sources": [
         {
-          "title": "2026 Edition of Technology Dialogue concludes with key takeaways for leveraging technological convergence - Press Information Bureau",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9VQTVpVHJzbllOcmFHQ1hzYmZZNVdlMWxkUlYwTHZQa0tXenZOdmw3NW1OUWRsRmhXRlladmdpUFo5S2d6X3U3MjFmaDVxSmZwREpOWE9FYWprV3ZzV1R5NDJtbC1Fbm1IM1VuVFRjTDM?oc=5",
-          "published": "Wed, 30 Dec 2026 14:47:01 GMT",
-          "source": "Press Information Bureau"
+          "title": "2026 Edition of Technology Dialogue concludes with key takeaways for leveraging technological convergence - www.pib.gov.in",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9INkZGYUt1WWlVQ05jYzdRaGtUdmUyWUZzdW5DU01yOEVUa0hDbEswQ1Jja3gtSTVNR0kzOG5VamFZQ1kxLXFJWkNpUDJPTUpyRW13V19RMjFOem4xZ1J6cFRQUFktV0lPXzd4aUxRTUZtclpBbGd0c0JR?oc=5",
+          "published": "Thu, 03 Dec 2026 08:00:00 GMT",
+          "source": "www.pib.gov.in"
         }
       ]
     },
@@ -104,5 +104,32 @@
       ]
     }
   ],
-  "methodology": "Public Google News RSS and optional YouTube Data API search. Opportunity scores are editorial estimates, not predictions. Verify facts independently before publishing."
+  "methodology": "Public Google News RSS and optional YouTube Data API search. Opportunity scores are editorial estimates, not predictions. Verify facts independently before publishing. Optional Agent Reach public-channel discovery (YouTube, Bilibili, V2EX, web and GitHub) is added when available. Authenticated personal sessions are deliberately not used in hosted CI.",
+  "agent_reach": {
+    "enabled": true,
+    "installed": true,
+    "version": "1.6.3",
+    "channels_checked": [
+      "youtube",
+      "bilibili",
+      "web",
+      "github"
+    ],
+    "results_count": 13,
+    "errors": [
+      {
+        "stage": "web",
+        "code": "RATE_LIMITED"
+      }
+    ]
+  },
+  "agent_reach_enabled": true,
+  "agent_reach_installed": true,
+  "agent_reach_results_count": 13,
+  "agent_reach_channels": [
+    "youtube",
+    "bilibili",
+    "web",
+    "github"
+  ]
 }
