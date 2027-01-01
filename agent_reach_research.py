@@ -32,6 +32,14 @@ QUERIES = {
 }
 
 
+def _bounded_int(name: str, default: int, low: int, high: int) -> int:
+    try:
+        value = int(os.getenv(name, str(default)))
+    except (TypeError, ValueError):
+        value = default
+    return max(low, min(high, value))
+
+
 def _enabled() -> bool:
     return os.getenv("AGENT_REACH_ENABLED", "true").strip().lower() not in {
         "0", "false", "no", "off"
@@ -55,8 +63,8 @@ def _run(command: list[str], timeout: int) -> dict[str, Any]:
         return {"ok": False, "error": {"code": "COMMAND_UNAVAILABLE"}}
 
     try:
-        payload = json.loads(proc.stdout.strip())
-    except (json.JSONDecodeError, TypeError):
+        payload = json.loads((proc.stdout or "").strip())
+    except (json.JSONDecodeError, TypeError, AttributeError):
         return {"ok": False, "error": {"code": "INVALID_JSON"}}
     if proc.returncode != 0 or not isinstance(payload, dict) or not payload.get("ok"):
         error = payload.get("error") if isinstance(payload, dict) else {}
@@ -111,12 +119,14 @@ def collect_agent_reach_sources() -> tuple[list[dict[str, Any]], dict[str, Any]]
         return [], status
 
     status["installed"] = True
-    timeout = max(10, min(90, int(os.getenv("AGENT_REACH_TIMEOUT", "45"))))
-    max_results = max(1, min(8, int(os.getenv("AGENT_REACH_MAX_RESULTS", "5"))))
+    timeout = _bounded_int("AGENT_REACH_TIMEOUT", 45, 10, 90)
+    max_results = _bounded_int("AGENT_REACH_MAX_RESULTS", 5, 1, 8)
 
     version = _run([executable, "version"], timeout=15)
     if version.get("ok"):
-        status["version"] = version.get("version") or version.get("result", {}).get("version")
+        result = version.get("result")
+        result_version = result.get("version") if isinstance(result, dict) else None
+        status["version"] = version.get("version") or result_version
 
     channel_payload = _run([executable, "channels"], timeout=20)
     if not channel_payload.get("ok"):
