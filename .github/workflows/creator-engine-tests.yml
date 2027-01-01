@@ -1,7 +1,7 @@
 name: Creator Engine Tests
 on:
   push:
-    branches: [upgrade/creator-intelligence]
+    branches: [main, upgrade/creator-intelligence]
   pull_request:
     branches: [main]
   workflow_dispatch:
