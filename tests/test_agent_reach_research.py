@@ -107,7 +107,7 @@ class AgentReachAdapterTests(unittest.TestCase):
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["research_platform"], "v2ex")
         self.assertIn("v2ex", status["channels_checked"])
-        self.assertEqual(run.call_args_list[2].args[0][-3:], ["--limit", "5"][-3:])
+        self.assertEqual(run.call_args_list[2].args[0][-2:], ["--limit", "5"])
 
     @patch.object(adapter.shutil, "which", return_value="/usr/bin/agent-reach")
     @patch.object(adapter.subprocess, "run")
