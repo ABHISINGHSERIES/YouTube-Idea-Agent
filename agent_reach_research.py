@@ -10,6 +10,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 from typing import Any
 
 DEFAULT_CHANNELS = ("youtube", "bilibili", "v2ex", "web", "github")
@@ -61,6 +62,7 @@ def _run(command: list[str], timeout: int) -> dict[str, Any]:
             timeout=timeout,
             check=False,
             env=safe_env,
+            cwd=tempfile.gettempdir(),
         )
     except subprocess.TimeoutExpired:
         return {"ok": False, "error": {"code": "TIMEOUT"}}
